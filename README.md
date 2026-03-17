@@ -1,5 +1,17 @@
 # Mythoskolis public
 
+Bienvenue sur le dépôt public **Mythoskolis**.
+Cette branche du dépôt est la dernière en date, datée au 17 mars 2026.
+(précédente branche datée au 7 janvier 2026)
+
+---
+
+## Mon profil Linkedin
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-lucas--mauger-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-mauger/)
+
+---
+
 Ce dépôt est une vitrine technique centrée sur la couche data de Mythoskolis.
 
 Il ne cherche pas à reproduire le site public ni le projet privé dans son ensemble. Il isole volontairement ce qui intéresse le plus un recruteur technique ou un profil data : le contrat YAML du knowledge graph, la logique de transformation, les contrôles qualité et la forme du graphe JSON généré.
