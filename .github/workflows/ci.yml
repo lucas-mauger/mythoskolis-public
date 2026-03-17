@@ -4,31 +4,28 @@ on:
   push:
     branches:
       - main
-      - feature/**
   pull_request:
-    branches:
-      - main
 
 jobs:
-  build:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: 20
-          cache: npm
+          python-version: "3.12"
 
-      - name: Install deps
-        run: npm ci
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Format check
-        run: npm run format -- --check
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
 
-      - name: Build
-        env:
-          CI: true
-        run: npm run build
+      - name: Validate demo graph
+        run: python scripts/validate_graph.py
+
+      - name: Generate demo artifact
+        run: python scripts/generate_graph.py

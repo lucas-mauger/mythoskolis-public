@@ -1,166 +1,72 @@
-# Mythoskolis — Présentation technique (version recruteurs)
+# Mythoskolis pour recruteurs
 
-Mythoskolis est un projet web **data-driven** de médiation culturelle consacré à la mythologie grecque.  
-Son objectif principal est de rendre **compréhensibles, navigables et explorables** des généalogies mythologiques complexes, tout en conservant les variantes, contradictions et traditions concurrentes.
+## Ce dépôt montre quoi, concrètement ?
 
-Ce dépôt est conçu comme une **vitrine technique** : il met l’accent sur la modélisation des données, la conception de pipelines et le raisonnement UX, bien au-delà de la simple production de contenu.
+Mythoskolis est un projet de knowledge graph appliqué aux généalogies mythologiques. Le sujet est culturel, mais le travail démontré ici est avant tout data :
 
----
+- modéliser un domaine non canonique et parfois contradictoire
+- transformer une source YAML en graphe JSON exploitable
+- conserver la provenance des affirmations
+- mettre en place des contrôles qualité autour du pipeline
 
-## Quel problème ce projet adresse-t-il ?
+Le dépôt public a été volontairement réduit pour rendre cette partie lisible en quelques minutes.
 
-La mythologie grecque est :
-- fragmentée entre des sources hétérogènes,
-- intrinsèquement contradictoire,
-- difficile à représenter visuellement sans simplification abusive.
+## Le problème technique
 
-**Problème central** :  
-Comment représenter une généalogie non canonique, multi-versions, de manière :
-- structurellement solide,
-- explorable par des non-spécialistes,
-- techniquement maintenable.
+La généalogie mythologique ressemble à un problème data classique :
 
----
+- plusieurs sources peuvent décrire la même relation
+- certaines filiations sont incertaines ou disputées
+- une même entité peut exister sous plusieurs formes ou plusieurs noms
+- il faut garder un identifiant stable sans perdre le contexte
 
-## Apports techniques clés
+Le projet ne "nettoie" pas cette ambiguïté de force. Il la modélise.
 
-### 1. Modélisation de données d’un domaine complexe
+## Ce qui sert de preuve dans ce dépôt
 
-- **Source de vérité unique** : données structurées en YAML.
-- Modélisation explicite des relations :
-  - parents, enfants, fratries, consorts.
-- Chaque relation peut porter :
-  - un indicateur de *consensus*,
-  - une ou plusieurs sources textuelles (auteur, œuvre, passage).
-- Les données contradictoires sont conservées et exposées, non écrasées.
+| Compétence | Preuve directe |
+| --- | --- |
+| Data modeling | [docs/domain-model.md](docs/domain-model.md) et [docs/yaml-contract.md](docs/yaml-contract.md) |
+| Transformation de données | [src/mythoskolis_pipeline/transform.py](src/mythoskolis_pipeline/transform.py) |
+| Validation / QA | [src/mythoskolis_pipeline/validation.py](src/mythoskolis_pipeline/validation.py) |
+| Industrialisation simple | [scripts/generate_graph.py](scripts/generate_graph.py), [scripts/validate_graph.py](scripts/validate_graph.py), [scripts/factorize_yaml.py](scripts/factorize_yaml.py) |
+| Rigueur de livraison | [tests/](tests/) et [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 
-👉 Démontre une capacité d’analyse, de modélisation et de structuration de données complexes.
+## Audit du projet privé : ce qui a été retenu
 
----
+Le projet privé contient bien davantage que ce dépôt public : site Astro complet, corpus éditorial, assets, modules propriétaires.
 
-### 2. Pipeline ETL sur mesure (YAML → JSON → Front)
+L'audit en lecture seule a isolé ce qui est le plus démonstratif pour un lecteur data :
 
-- Scripts Node.js transformant le YAML brut en graphe JSON normalisé.
-- Étapes du pipeline :
-  - normalisation des identifiants,
-  - déduplication des relations,
-  - consolidation du consensus,
-  - contrôles de cohérence et de couverture.
-- Pipeline exécuté automatiquement avant le dev et le build.
+- la structure YAML du knowledge graph
+- la normalisation des entités et des slugs
+- la génération des arêtes de graphe à partir de relations `parents`, `children`, `siblings`, `consorts`
+- la gestion du consensus `true` / `false` / `null`
+- la prise en charge d'incertitudes (`uncertain_target`, `uncertain_self`)
+- la gestion d'alias ou variantes (`alter_self`, `alter_target`)
+- les contrôles de couverture et d'intégrité
 
-👉 Démontre une logique de type *analytics / data engineering* appliquée à un produit front.
+## Pourquoi c'est pertinent en contexte professionnel
 
----
+Ce dépôt parle de mythologie, mais sa logique est directement transférable à des cas métier très classiques :
 
-### 3. Outils internes plutôt que CMS générique
+- un référentiel ou un MDM avec variantes
+- un pipeline de transformation sur données semi-structurées
+- une couche de service préparant un read model pour une application
+- des contrôles qualité sur l'intégrité et la couverture des données
 
-- Abandon volontaire de Decap / Netlify CMS.
-- Conception d’outils internes dédiés :
-  - inspecteur YAML,
-  - inspecteur Markdown,
-  - serveur local de validation.
+## Ce qui est exclu volontairement
 
-Objectifs :
-- itération rapide,
-- forte cohérence des données,
-- contrôle total du modèle.
+- la base de connaissances complète
+- le front-end Astro
+- les assets du site
+- le code propriétaire du graphe interactif
+- le contenu éditorial intégral
 
-👉 Démontre une capacité à faire des arbitrages pragmatiques et à concevoir des outils adaptés au besoin réel.
+Le dépôt public n'est donc pas une copie du projet. C'est une vitrine technique concentrée sur les mécanismes de données.
 
----
+## Parcours conseillé
 
-### 4. Systèmes UX construits sur des données structurées
-
-#### HoloGraph (module propriétaire)
-
-- Graphe généalogique interactif consommant le JSON produit par le pipeline.
-- Gestion simultanée :
-  - de filiations multiples,
-  - de traditions contradictoires dans une même vue.
-- Module existant en production mais **volontairement exclu du dépôt public**.
-- Les contrats de données et points d’intégration sont visibles.
-
-👉 Démontre la séparation claire entre données, logique et visualisation.
-
-#### Lecture contextualisée (“anti-Wikipédia”)
-
-- Affichage d’informations contextuelles directement dans le texte.
-- Évite la navigation en cascade entre pages.
-- Fort niveau de paramétrage utilisateur :
-  - densité d’information,
-  - filtres,
-  - position mobile,
-  - préférences persistantes.
-
-👉 Démontre une approche UX pilotée par la structure des données.
-
----
-
-## Stack technique
-
-- **Framework** : Astro (génération statique)
-- **Langages** : TypeScript, JavaScript, Markdown, YAML
-- **Styles** : Tailwind CSS (design system maison)
-- **Pipeline de données** : scripts Node.js
-- **Déploiement** : Cloudflare Pages
-
----
-
-## Structure du projet (simplifiée)
-
-```
-data/
-  genealogie_new_structure.yaml
-  glossaire.yaml
-
-scripts/
-  generate-genealogie-json-new.mjs
-  sync-frontmatter.mjs
-  check-genealogie-coverage.mjs
-
-src/
-  content/
-  components/
-  lib/
-  pages/
-  utils/
-
-tools/
-  yaml-server-new.mjs
-  yaml-inspector-new.html
-  md-inspector.html
-```
-
----
-
-## Ce que démontre ce projet
-
-- Capacité à **formaliser un problème complexe et ambigu**.
-- Solides compétences en **modélisation et transformation de données**.
-- Raisonnement de bout en bout : données → pipeline → UX.
-- Conception d’outils internes lorsque les solutions existantes ne sont pas adaptées.
-- Livraison rapide d’une V1 cohérente et exploitable.
-
----
-
-## Lancer le projet en local
-
-```bash
-npm install
-npm run dev
-```
-
----
-
-## À noter
-
-- Ce dépôt correspond à une **V1++ publique**.
-- Certains modules (notamment **HoloGraph**) sont propriétaires et exclus par choix.
-- L’objectif du dépôt est de mettre en avant l’**architecture, le flux de données et le raisonnement**, plus que le vernis visuel.
-
----
-
-## Licence
-
-Projet personnel.  
-Certains composants sont volontairement exclus de la distribution publique.
+1. Lire [README_DATA.md](README_DATA.md) pour comprendre le modèle.
+2. Parcourir [src/mythoskolis_pipeline/transform.py](src/mythoskolis_pipeline/transform.py) et [src/mythoskolis_pipeline/validation.py](src/mythoskolis_pipeline/validation.py).
+3. Ouvrir [README_TECH.md](README_TECH.md) pour voir l'organisation du dépôt et les commandes.

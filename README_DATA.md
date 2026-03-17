@@ -1,143 +1,115 @@
-# Mythoskolis — Présentation technique (public Data)
+# Mythoskolis pour profils data
 
-Mythoskolis est un projet web de médiation culturelle centré sur la mythologie grecque, conçu comme un **cas pratique de modélisation et de traitement de données complexes**.
+## Problème modélisé
 
-Derrière l’objet culturel, le projet sert surtout de **terrain d’expérimentation data** : structuration d’un domaine ambigu, mise en place d’un pipeline de transformation, et exploitation des données dans une interface utilisateur avancée.
+Mythoskolis traite un domaine où la relation "parent de", "frère de" ou "consort de" n'est pas toujours unique ni consensuelle.
 
----
+Les exigences de modélisation sont donc les suivantes :
 
-## Problématique data
+- une entité doit garder un identifiant stable
+- une relation doit garder sa provenance
+- plusieurs déclarations peuvent décrire la même arête
+- l'incertitude ne doit pas être perdue pendant la transformation
+- le graphe de sortie doit être directement consommable par un visualiseur ou une API
 
-La mythologie grecque pose plusieurs défis typiques d’un problème data réel :
+## Modèle d'entrée
 
-- absence de source canonique unique,
-- données fragmentées et hétérogènes,
-- relations multiples et parfois contradictoires,
-- nécessité de conserver le contexte et la provenance des informations.
+La source de vérité est un YAML unique contenant une liste `entities`.
 
-**Objectif** : transformer un corpus narratif flou en un **modèle de données exploitable**, sans perdre la complexité du réel.
+Chaque entité peut définir :
 
----
+- `id` : clé stable
+- `slug` : slug principal ou structure localisée
+- `name` : nom simple ou localisé
+- `alter_self` / `alter_target` : alias ou variante orientée
+- `relations` : blocs `parents`, `children`, `siblings`, `consorts`
 
-## Modélisation des données
+Chaque entrée de relation peut contenir :
 
-### Source de vérité
+- `id` ou `ids`
+- `consensus`
+- `sources[]`
+- `uncertain`
+- `uncertain_target`
+- `uncertain_self`
+- le format historique `one_of`, encore supporté comme alias de `uncertain`
 
-- Données généalogiques centralisées dans un fichier **YAML** unique.
-- Chaque entité est définie par :
-  - un identifiant stable,
-  - une culture,
-  - un ensemble de relations typées.
+Le contrat complet est documenté dans [docs/yaml-contract.md](docs/yaml-contract.md).
 
-### Relations
+## Sémantique importante
 
-Relations explicitement modélisées :
-- parents
-- enfants
-- fratries
-- consorts
+### 1. Consensus tri-état
 
-Chaque relation peut contenir :
-- un indicateur de *consensus*,
-- une ou plusieurs sources (auteur, œuvre, passage).
+Le graphe de sortie ne se limite pas à `true` ou `false`.
 
-👉 Les contradictions sont **modélisées**, pas éliminées.
+- `true` : toutes les déclarations convergent
+- `false` : toutes les déclarations sont non consensuelles
+- `null` : certaines déclarations sont consensuelles et d'autres non
 
----
+Cette consolidation est gérée dans [src/mythoskolis_pipeline/transform.py](src/mythoskolis_pipeline/transform.py).
 
-## Pipeline de transformation (ETL)
+### 2. Relations groupées
 
-Le projet met en place un pipeline clair :
+Une ligne YAML peut porter plusieurs cibles via `ids`.
+Le pipeline l'expanse en plusieurs arêtes tout en préservant le contexte de groupe.
 
-### Extract
-- Lecture du YAML généalogique (source brute).
+Exemple : un même passage source peut déclarer plusieurs enfants ou plusieurs frères.
 
-### Transform
-- normalisation des identifiants,
-- déduplication des relations,
-- consolidation des variantes,
-- contrôles de cohérence et de couverture.
+### 3. Incertitude sur la cible ou sur l'entité source
 
-Scripts Node.js dédiés assurant la transformation.
+- `uncertain` signifie qu'une incertitude porte sur les deux côtés de la relation et doit être documentée de manière symétrique
+- `uncertain_target` signifie qu'une ou plusieurs cibles alternatives sont possibles
+- `uncertain_self` signifie qu'une autre entité pourrait être la véritable entité source
 
-### Load
-- Export d’un graphe JSON normalisé.
-- Consommation par le front (Astro).
+Cela permet d'exprimer des cas plus fins qu'un simple booléen "incertain".
 
-Le pipeline est exécuté automatiquement avant le développement et le build.
+### 4. Alias orientés
 
----
+`alter_self` et `alter_target` permettent de relier deux formes d'une même entité selon le sens de lecture du graphe. C'est utile pour les variantes de noms ou les formes narratives secondaires.
 
-## Qualité et cohérence des données
+## Pipeline
 
-Plusieurs outils internes ont été conçus pour garantir la qualité :
-
-- scripts de synchronisation entre données et contenus éditoriaux,
-- contrôles de couverture des relations,
-- inspecteurs YAML / Markdown avec validation locale.
-
-Ces outils remplacent volontairement un CMS générique afin de garder un **contrôle total sur le modèle de données**.
-
----
-
-## Exploitation des données
-
-### Graphe généalogique (HoloGraph)
-
-- Consommation directe du JSON généré par le pipeline.
-- Gestion simultanée de versions multiples d’une même relation.
-- Visualisation pensée comme une lecture de données, pas comme un simple graphe décoratif.
-
-Le module est propriétaire, mais les contrats de données sont visibles dans le dépôt.
-
----
-
-### Lecture contextualisée
-
-- Les données du glossaire et des entités sont injectées dynamiquement dans les textes.
-- Objectif : fournir l’information pertinente **au moment de la lecture**, sans navigation excessive.
-- Paramétrage utilisateur et persistance des préférences.
-
----
-
-## Stack technique
-
-- **Langages** : TypeScript, JavaScript, YAML, Markdown
-- **Pipeline** : Node.js (scripts ETL)
-- **Front** : Astro (site statique)
-- **Styles** : Tailwind CSS
-- **Déploiement** : Cloudflare Pages
-
----
-
-## Pourquoi ce projet est pertinent pour un profil data
-
-Mythoskolis démontre :
-- la capacité à **formaliser un problème ambigu**,
-- la conception d’un **modèle de données robuste**,
-- la mise en place d’un **pipeline de transformation clair**,
-- l’attention portée à la **qualité et à la cohérence des données**,
-- la capacité à exploiter ces données dans un produit concret.
-
----
-
-## Lancer le projet en local
-
-```bash
-npm install
-npm run dev
+```text
+YAML d'entrée
+  -> validation de structure et d'intégrité
+  -> normalisation des entités
+  -> expansion des relations groupées et incertaines
+  -> déduplication des arêtes et des sources
+  -> calcul du consensus final
+  -> export JSON
 ```
 
----
+Les scripts exposés publiquement sont :
 
-## Statut
+- `python3 scripts/validate_graph.py`
+- `python3 scripts/generate_graph.py`
+- `python3 scripts/factorize_yaml.py`
 
-Le dépôt correspond à une V1++ publique et fonctionnelle.
-Le projet est itératif et sert de base à des extensions futures (multi-cultures, enrichissement des sources, nouveaux modules).
+## Contrôles qualité
 
----
+Le dépôt public garde les contrôles les plus parlants du projet privé :
 
-## Licence
+- identifiants d'entités dupliqués
+- cibles de relation orphelines
+- alias pointant vers une entité inexistante
+- relations sans sources exploitables
+- sections de relation non reconnues
+- couverture du graphe après transformation
 
-Projet personnel.  
-Certains modules sont volontairement exclus du dépôt public.
+La logique est décrite dans [docs/pipeline-and-quality.md](docs/pipeline-and-quality.md).
+
+## Pourquoi ce dépôt parle à un recruteur data
+
+Le sujet n'est pas un cas BI classique, mais les mécanismes sont directement transposables à :
+
+- un référentiel maître
+- un read model pour application
+- un pipeline d'analytics engineering
+- un contrôle qualité sur données semi-structurées
+
+Ce dépôt montre surtout une capacité à :
+
+- formaliser un domaine ambigu
+- transformer une source semi-structurée
+- rendre explicites les règles de qualité
+- documenter un contrat de données lisible

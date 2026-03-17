@@ -1,0 +1,233 @@
+{
+  "entities": [
+    {
+      "id": "ciel",
+      "slug": "ciel",
+      "name": "Ciel",
+      "name_i18n": {
+        "fr": "Ciel",
+        "en": "Sky"
+      },
+      "slug_i18n": {
+        "default": "ciel",
+        "en": "sky"
+      }
+    },
+    {
+      "id": "terre",
+      "slug": "terre",
+      "name": "Terre",
+      "name_i18n": {
+        "fr": "Terre",
+        "en": "Earth"
+      },
+      "slug_i18n": {
+        "default": "terre",
+        "en": "earth"
+      }
+    },
+    {
+      "id": "ether",
+      "slug": "ether",
+      "name": "Éther",
+      "name_i18n": {
+        "fr": "Éther",
+        "en": "Aether"
+      },
+      "slug_i18n": {
+        "default": "ether",
+        "en": "aether"
+      }
+    },
+    {
+      "id": "orage",
+      "slug": "orage",
+      "name": "Orage",
+      "name_i18n": {
+        "fr": "Orage",
+        "en": "Storm"
+      },
+      "slug_i18n": {
+        "default": "orage",
+        "en": "storm"
+      }
+    },
+    {
+      "id": "aube",
+      "slug": "aube",
+      "name": "Aube",
+      "name_i18n": {
+        "fr": "Aube",
+        "en": "Dawn"
+      },
+      "slug_i18n": {
+        "default": "aube",
+        "en": "dawn"
+      }
+    },
+    {
+      "id": "aurore",
+      "slug": "aurore",
+      "name": "Aurore",
+      "name_i18n": {
+        "fr": "Aurore",
+        "en": "Aurora"
+      },
+      "slug_i18n": {
+        "default": "aurore",
+        "en": "aurora"
+      },
+      "alter_self": "aube"
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "ciel",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Demo corpus",
+          "work": "Book I",
+          "note": "1-3",
+          "consensus": true,
+          "explicit_group_ids": [
+            "aube"
+          ],
+          "grouped_with_ids": [
+            "terre"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Demo corpus",
+          "work": "Book I",
+          "note": "1-3",
+          "consensus": true,
+          "explicit_group_ids": [
+            "orage"
+          ]
+        },
+        {
+          "author": "Alternate corpus",
+          "work": "Fragment B",
+          "note": "12",
+          "consensus": false,
+          "alternative_group_ids": [
+            "ether",
+            "terre"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Demo corpus",
+          "work": "Book I",
+          "note": "1-2",
+          "consensus": true
+        },
+        {
+          "author": "Alternate corpus",
+          "work": "Fragment A",
+          "note": "7",
+          "consensus": false,
+          "alternative_group_ids": [
+            "ether"
+          ],
+          "source_uncertain": true
+        }
+      ]
+    },
+    {
+      "source_id": "ether",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Alternate corpus",
+          "work": "Fragment A",
+          "note": "7",
+          "consensus": false,
+          "alternative_group_ids": [
+            "ciel"
+          ],
+          "source_uncertain": true
+        }
+      ]
+    },
+    {
+      "source_id": "terre",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Demo corpus",
+          "work": "Book I",
+          "note": "1-3",
+          "consensus": true,
+          "grouped_with_ids": [
+            "ciel"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "terre",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Alternate corpus",
+          "work": "Fragment B",
+          "note": "12",
+          "consensus": false,
+          "grouped_with_ids": [
+            "ciel"
+          ],
+          "alternative_group_ids": [
+            "ether"
+          ],
+          "source_uncertain": true
+        }
+      ]
+    },
+    {
+      "source_id": "ether",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Alternate corpus",
+          "work": "Fragment B",
+          "note": "12",
+          "consensus": false,
+          "grouped_with_ids": [
+            "ciel"
+          ],
+          "alternative_group_ids": [
+            "terre"
+          ],
+          "source_uncertain": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+entities:
+  - id: ciel
+    name:
+      display_fr: Ciel
+      display_en: Sky
+    slug:
+      - default: ciel
+        en: sky
+    relations:
+      children:
+        - ids:
+            - orage
+            - aube
+          consensus: true
+          sources:
+            - author: Demo corpus
+              work: Book I
+              passage: 1-3
+      consorts:
+        - id: terre
+          consensus: true
+          sources:
+            - author: Demo corpus
+              work: Book I
+              passage: 1-2
+  - id: terre
+    name:
+      display_fr: Terre
+      display_en: Earth
+    slug:
+      - default: terre
+        en: earth
+    relations:
+      consorts:
+        - id: ciel
+          consensus: true
+          sources:
+            - author: Demo corpus
+              work: Book I
+              passage: 1-2
+        - uncertain_target:
+            - ciel
+            - ether
+          consensus: false
+          sources:
+            - author: Alternate corpus
+              work: Fragment A
+              passage: 7
+  - id: ether
+    name:
+      display_fr: Éther
+      display_en: Aether
+    slug:
+      - default: ether
+        en: aether
+  - id: orage
+    name:
+      display_fr: Orage
+      display_en: Storm
+    slug:
+      - default: orage
+        en: storm
+    relations:
+      parents:
+        - ids:
+            - ciel
+            - terre
+          consensus: true
+          sources:
+            - author: Demo corpus
+              work: Book I
+              passage: 1-3
+  - id: aube
+    name:
+      display_fr: Aube
+      display_en: Dawn
+    slug:
+      - default: aube
+        en: dawn
+    relations:
+      parents:
+        - id: ciel
+          uncertain_target:
+            - terre
+            - ether
+          consensus: false
+          sources:
+            - author: Alternate corpus
+              work: Fragment B
+              passage: 12
+  - id: aurore
+    name:
+      display_fr: Aurore
+      display_en: Aurora
+    slug:
+      - default: aurore
+        en: aurora
+    alter_self: aube
