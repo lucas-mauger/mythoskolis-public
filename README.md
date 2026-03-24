@@ -87,3 +87,20 @@ Le fichier d'entrée par défaut est `examples/data/demo-genealogy.yaml`. Il pou
 - exclus : base complète, front Astro, assets du site, pages éditoriales, module de graphe propriétaire, logique de build spécifique au site
 
 Le détail de ce cadrage figure dans [docs/public-scope.md](docs/public-scope.md).
+
+## Ce que ce projet démontre (côté data)
+
+Bien que Mythoskolis soit avant tout un projet de médiation culturelle consacré
+à la mythologie grecque, le projet sert également de terrain
+d'expérimentation pour la structuration et l'exploitation de données complexes.
+
+Le dépôt public expose notamment :
+
+- le modèle de données ;
+- le contrat YAML utilisé pour structurer les entités et relations ;
+- le pipeline de transformation vers les structures JSON utilisées par le site ;
+- les mécanismes de validation et de contrôle de cohérence.
+
+Pour une présentation détaillée des aspects techniques et data du projet :
+
+➡ **Voir : [Ce que le projet démontre](./docs/ce-que-le-projet-demontre.md)**
