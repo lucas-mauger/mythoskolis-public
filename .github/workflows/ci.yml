@@ -1,0 +1,23 @@
+name: Public reference checks
+
+on:
+  push:
+    branches: [main, public_v2]
+  pull_request:
+    branches: [main, public_v2]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/validate_graph.py
+      - run: python scripts/audit_metrics.py
+      - run: python scripts/generate_graph.py --output /tmp/demo-genealogy.graph.json
+      - run: diff -u artifacts/demo-genealogy.graph.json /tmp/demo-genealogy.graph.json

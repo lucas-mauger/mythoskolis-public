@@ -1,0 +1,82 @@
+# Synthetic data only: no production corpus has been copied here.
+entities:
+  - id: ciel
+    name: {display_fr: Ciel, display_en: Sky}
+    slug: {default: ciel, en: sky}
+  - id: terre
+    name: {display_fr: Terre, display_en: Earth}
+    slug: {default: terre, en: earth}
+  - id: ether
+    name: {display_fr: Éther, display_en: Aether}
+    slug: {default: ether, en: aether}
+  - id: aube
+    name: {display_fr: Aube, display_en: Dawn}
+    slug: {default: aube, en: dawn}
+    alter_target: aurore
+  - id: aurore
+    name: {display_fr: Aurore, display_en: Aurora}
+    slug: {default: aurore, en: aurora}
+    alter_self: aube
+  - id: orage
+    name: {display_fr: Orage, display_en: Storm}
+    slug: {default: orage, en: storm}
+  - id: eclair
+    name: {display_fr: Éclair, display_en: Lightning}
+    slug: {default: eclair, en: lightning}
+  - id: vent
+    name: {display_fr: Vent, display_en: Wind}
+    slug: {default: vent, en: wind}
+
+narrative_groups:
+  - id: fronts-orageux
+    labels: {fr: Fronts orageux, en: Storm fronts}
+    slug: {default: fronts-orageux, en: storm-fronts}
+
+nuclear_families:
+  - parents:
+      - entity: ciel
+      - entity: terre
+    children:
+      - entity: aube
+      - group:
+          id: fronts-orageux
+          members: [orage, eclair]
+    sources:
+      - author: Corpus de démonstration
+        work: Registre A
+        passage: D-001
+        consensus: true
+  - parents:
+      - entity: terre
+      - one_of:
+          - entity: ciel
+          - entity: ether
+    children:
+      - entity: aube
+    sources:
+      - author: Corpus alternatif
+        work: Registre B
+        passage: D-002
+        consensus: false
+
+consorts:
+  - partners:
+      - entity: aube
+      - entity: vent
+    sources:
+      - author: Corpus de démonstration
+        work: Registre A
+        passage: D-003
+        consensus: true
+
+siblings:
+  - members:
+      - entity: orage
+      - entity: vent
+    from:
+      - entity: ciel
+    sources:
+      - author: Corpus de démonstration
+        work: Registre A
+        passage: D-004
+        consensus: true

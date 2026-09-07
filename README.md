@@ -1,0 +1,142 @@
+# Mythoskolis — des sources contradictoires à un graphe traçable
+
+Mythoskolis transforme des sources mythologiques multiples, parfois
+contradictoires ou incertaines, en un graphe de connaissances structuré,
+traçable et exploité par une application web interactive.
+
+Le problème résolu est concret : garder une donnée éditable par un humain sans
+aplatir ses variantes, puis produire automatiquement un read model fiable pour
+la recherche, les fiches et la navigation dans le HoloGraph.
+
+[Site](https://mythoskolis.com) ·
+[HoloGraph](https://mythoskolis.com/fr/holograph/zeus/) ·
+[Scénario du YAML Inspector](docs/yaml-inspector-demo.md) ·
+[LinkedIn](https://www.linkedin.com/in/lucas-mauger/) ·
+[Preuves data](README_DATA.md) ·
+[Audit et matrice de preuves](docs/audit-comparatif.md)
+
+<p align="center">
+  <a href="https://mythoskolis.com/fr/holograph/zeus/">
+    <img src="docs/assets/holograph-read-model.webp" width="420" alt="HoloGraph Mythoskolis en mode avancé, avec parents, fratrie, consorts, enfants et indicateurs de variantes" />
+  </a>
+</p>
+
+<p align="center"><em>Capture d’une démonstration réelle du HoloGraph ; aucun code ni corpus privé n’est inclus dans ce dépôt.</em></p>
+
+## Le système en quelques chiffres
+
+Audit reproductible du dépôt de production au 7 septembre 2026 :
+
+| Mesure | Valeur | Définition |
+| --- | ---: | --- |
+| Entités stables | 324 | nœuds `entities` de la source canonique |
+| Groupes narratifs | 21 | collectifs nommés utilisables comme nœuds |
+| Déclarations factorisées | 115 | 107 familles, 7 unions autonomes, 1 fratrie |
+| Arêtes entité↔entité | 4 086 | projection dédupliquée pour les vues historiques |
+| Arêtes du read model étendu | 4 421 | entités et groupes narratifs après expansion et déduplication |
+| Citations uniques | 121 | triplets auteur / œuvre / passage distincts |
+| Tests automatisés | 93 | cas Vitest du dépôt de production |
+| Gardes avant écriture | 21 | échecs explicites du chemin de validation de l’Inspector |
+
+La [méthode de comptage et les commandes](docs/audit-comparatif.md#metriques-verifiees)
+sont documentées : les anciens chiffres de la vitrine n’ont pas été repris.
+
+## Problème, réponse, preuve professionnelle
+
+| Problème rencontré | Réponse construite | Compétence démontrée |
+| --- | --- | --- |
+| Traditions divergentes | Consensus tri-état et alternatives `one_of` conservées | Data modeling |
+| Noms, langues et identités variables | IDs stables, slugs localisés et alias directionnels réciproques | Référentiels / qualité |
+| Source lisible mais coûteuse à servir telle quelle | Déclarations factorisées projetées vers deux read models JSON | Data transformation |
+| Risque de liens cassés | Validation avant écriture, tests et génération au build | Data quality |
+| Nécessité de justifier un lien | Citation attachée au fait, puis propagée sur les arêtes | Lineage / traçabilité |
+| Collectifs difficiles à représenter | Groupes narratifs comme nœuds de premier rang et projection vers leurs membres | Modélisation de graphes |
+| Édition manuelle risquée | Inspector spécialisé, historique restaurable et aperçu projeté | Internal tooling / maintenabilité |
+
+## Ce qui fonctionne réellement en production
+
+```mermaid
+flowchart LR
+    A[YAML canonique factorisé] --> B[Validation et projection JS]
+    B --> C[Read model entités]
+    B --> D[Read model étendu avec groupes]
+    C --> E[Fiches et ego-graphs]
+    D --> F[HoloGraph]
+    A --> G[YAML Inspector]
+    G -->|contrôle avant écriture| A
+```
+
+Le site est généré avec Astro. La projection JavaScript s’exécute avant le
+développement et avant le build ; les composants consomment ensuite les JSON
+statiques. Le YAML Inspector travaille sur le même schéma canonique et affiche
+la projection par nœud avant enregistrement.
+
+Le pipeline Python présent ici n’est **pas** le pipeline de production. C’est
+une [implémentation de référence](src/mythoskolis_pipeline/transform.py),
+compacte et testable, qui reproduit la sémantique publique du modèle sur un
+[jeu entièrement synthétique](examples/data/demo-genealogy.yaml).
+
+## Mon rôle et les décisions structurantes
+
+Mythoskolis est mon projet personnel : j’ai conçu le modèle de données, les
+transformations, les outils de maintenance, les contrôles et l’intégration dans
+l’application.
+
+Les décisions les plus structurantes ont été :
+
+- remplacer des relations répétées par des faits top-level factorisés ;
+- séparer la source canonique du read model applicatif ;
+- représenter l’incertitude au lieu de la supprimer ;
+- traiter les groupes narratifs comme des identités stables ;
+- garder les citations au niveau du fait et les propager sans perte ;
+- préférer un outil d’édition contraint à des modifications YAML risquées ;
+- conserver une sortie compatible avec les consommateurs historiques pendant
+  l’introduction du modèle étendu.
+
+Le compromis assumé : le modèle d’écriture reste plus riche que le JSON simple
+consommé par certaines vues. La projection concentre donc la complexité et
+préserve une couche de compatibilité, au prix de tests ciblés sur davantage de
+cas limites.
+
+## Examiner les preuves en cinq minutes
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 scripts/validate_graph.py
+python3 scripts/generate_graph.py
+python3 scripts/audit_metrics.py
+python3 -m unittest discover -s tests -v
+```
+
+Ces commandes valident 16 règles publiques, génèrent
+[`artifacts/demo-genealogy.graph.json`](artifacts/demo-genealogy.graph.json) et
+exécutent 24 tests sur les groupes, l’incertitude, les contradictions, les
+alias, la provenance et l’intégrité référentielle.
+
+Pour approfondir :
+
+- [modèle, sémantique et qualité](README_DATA.md) ;
+- [architecture du dépôt, commandes et CI](README_TECH.md) ;
+- [contrat YAML](docs/yaml-contract.md) ;
+- [pipeline et règles de qualité](docs/pipeline-and-quality.md) ;
+- [audit comparatif et preuves](docs/audit-comparatif.md) ;
+- [périmètre public / privé](docs/public-scope.md).
+
+## Périmètre de publication
+
+Sont publiés : un contrat documenté, une réimplémentation Python de référence,
+un exemple fictif, son artefact JSON, des tests et des résultats d’audit
+agrégés. Restent privés : le corpus complet, le front Astro, les médias, le
+code de rendu du HoloGraph et les outils internes.
+
+Cette absence est une limite de publication, pas une affirmation d’open source.
+Le dépôt est distribué sans licence d’utilisation ; voir [LICENSE](LICENSE).
+
+## English summary
+
+Mythoskolis turns conflicting and uncertain mythological sources into a
+traceable knowledge graph used by a live web application. The private
+production system keeps a human-editable factorized YAML source, validates it,
+and projects it into application read models. This public repository contains
+only a synthetic dataset, a tested Python reference implementation and an
+evidence-based architecture review.

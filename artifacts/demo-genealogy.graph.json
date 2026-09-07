@@ -1,0 +1,650 @@
+{
+  "entities": [
+    {
+      "id": "ciel",
+      "slug": "ciel",
+      "culture": "grecque",
+      "name": "Ciel",
+      "name_i18n": {
+        "fr": "Ciel",
+        "en": "Sky"
+      },
+      "slug_i18n": {
+        "default": "ciel",
+        "en": "sky"
+      }
+    },
+    {
+      "id": "terre",
+      "slug": "terre",
+      "culture": "grecque",
+      "name": "Terre",
+      "name_i18n": {
+        "fr": "Terre",
+        "en": "Earth"
+      },
+      "slug_i18n": {
+        "default": "terre",
+        "en": "earth"
+      }
+    },
+    {
+      "id": "ether",
+      "slug": "ether",
+      "culture": "grecque",
+      "name": "Éther",
+      "name_i18n": {
+        "fr": "Éther",
+        "en": "Aether"
+      },
+      "slug_i18n": {
+        "default": "ether",
+        "en": "aether"
+      }
+    },
+    {
+      "id": "aube",
+      "slug": "aube",
+      "culture": "grecque",
+      "name": "Aube",
+      "name_i18n": {
+        "fr": "Aube",
+        "en": "Dawn"
+      },
+      "slug_i18n": {
+        "default": "aube",
+        "en": "dawn"
+      },
+      "alter_target": "aurore"
+    },
+    {
+      "id": "aurore",
+      "slug": "aurore",
+      "culture": "grecque",
+      "name": "Aurore",
+      "name_i18n": {
+        "fr": "Aurore",
+        "en": "Aurora"
+      },
+      "slug_i18n": {
+        "default": "aurore",
+        "en": "aurora"
+      },
+      "alter_self": "aube"
+    },
+    {
+      "id": "orage",
+      "slug": "orage",
+      "culture": "grecque",
+      "name": "Orage",
+      "name_i18n": {
+        "fr": "Orage",
+        "en": "Storm"
+      },
+      "slug_i18n": {
+        "default": "orage",
+        "en": "storm"
+      },
+      "narrative_group_ids": [
+        "fronts-orageux"
+      ]
+    },
+    {
+      "id": "eclair",
+      "slug": "eclair",
+      "culture": "grecque",
+      "name": "Éclair",
+      "name_i18n": {
+        "fr": "Éclair",
+        "en": "Lightning"
+      },
+      "slug_i18n": {
+        "default": "eclair",
+        "en": "lightning"
+      },
+      "narrative_group_ids": [
+        "fronts-orageux"
+      ]
+    },
+    {
+      "id": "vent",
+      "slug": "vent",
+      "culture": "grecque",
+      "name": "Vent",
+      "name_i18n": {
+        "fr": "Vent",
+        "en": "Wind"
+      },
+      "slug_i18n": {
+        "default": "vent",
+        "en": "wind"
+      }
+    }
+  ],
+  "narrative_groups": [
+    {
+      "id": "fronts-orageux",
+      "slug": "fronts-orageux",
+      "kind": "group",
+      "name": "Fronts orageux",
+      "name_i18n": {
+        "fr": "Fronts orageux",
+        "en": "Storm fronts"
+      },
+      "slug_i18n": {
+        "default": "fronts-orageux",
+        "en": "storm-fronts"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source_id": "ciel",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ether"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "eclair",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "terre",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false
+        }
+      ]
+    },
+    {
+      "source_id": "terre",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "terre",
+      "target_id": "eclair",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "aube",
+      "target_id": "orage",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "aube",
+      "target_id": "eclair",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ether"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ether",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ciel"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ether",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ciel"
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "aube",
+      "target_id": "vent",
+      "type": "consort",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-003",
+          "consensus": true
+        }
+      ]
+    },
+    {
+      "source_id": "orage",
+      "target_id": "vent",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-004",
+          "consensus": true
+        }
+      ]
+    }
+  ],
+  "extended_relations": [
+    {
+      "source_id": "ciel",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ether"
+          ]
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "fronts-orageux",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "group"
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "eclair",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "terre",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "terre",
+      "target_id": "fronts-orageux",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "group"
+    },
+    {
+      "source_id": "terre",
+      "target_id": "orage",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "terre",
+      "target_id": "eclair",
+      "type": "parent",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "aube",
+      "target_id": "fronts-orageux",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "group"
+    },
+    {
+      "source_id": "aube",
+      "target_id": "orage",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "aube",
+      "target_id": "eclair",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "ciel",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": null,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-001",
+          "consensus": true
+        },
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ether"
+          ]
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "ether",
+      "target_id": "aube",
+      "type": "parent",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ciel"
+          ]
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "ether",
+      "target_id": "terre",
+      "type": "consort",
+      "consensus": false,
+      "source_texts": [
+        {
+          "author": "Corpus alternatif",
+          "work": "Registre B",
+          "note": "D-002",
+          "consensus": false,
+          "source_uncertain": true,
+          "alternative_group_ids": [
+            "ciel"
+          ]
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "aube",
+      "target_id": "vent",
+      "type": "consort",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-003",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    },
+    {
+      "source_id": "orage",
+      "target_id": "vent",
+      "type": "sibling",
+      "consensus": true,
+      "source_texts": [
+        {
+          "author": "Corpus de démonstration",
+          "work": "Registre A",
+          "note": "D-004",
+          "consensus": true
+        }
+      ],
+      "source_kind": "entity",
+      "target_kind": "entity"
+    }
+  ]
+}
