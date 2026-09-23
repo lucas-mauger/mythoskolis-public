@@ -35,7 +35,7 @@ présente les problèmes avant sauvegarde.
 
 ## Tests et CI
 
-Le dépôt de production contient 93 cas Vitest répartis entre :
+Le dépôt de production a exécuté 137 cas Vitest dans 12 fichiers le 24 septembre 2026, répartis entre :
 
 - les transformations et la déduplication ;
 - les groupes narratifs et leurs membres ;
@@ -44,9 +44,10 @@ Le dépôt de production contient 93 cas Vitest répartis entre :
 - la recherche éditoriale et HoloGraph ;
 - le calcul des dispositions de l’ego-graph.
 
-L’audit a relevé une limite : la CI privée exécute le formatage et le build,
-mais pas explicitement `npm test`. Le build couvre bien la génération et les
-schémas Astro, mais l’ajout de `npm test` au workflow privé reste recommandé.
+Lors de l’audit du 7 septembre, la CI privée n’exécutait pas explicitement
+`npm test`. La modification locale du 24 septembre ajoute cette étape ; son
+exécution distante reste à constater. Le contrôle de format global signale
+actuellement 435 fichiers, dette antérieure à traiter séparément.
 
 ## Référence publique
 

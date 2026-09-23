@@ -4,9 +4,12 @@ L’essentiel a été fusionné dans le [README principal](README.md) : le proje
 les chiffres vérifiés, les compétences démontrées et les preuves sont visibles
 sans choisir de parcours au préalable.
 
-En une phrase : j’ai conçu un système qui transforme des déclarations
-documentées, ambiguës et multilingues en un graphe applicatif contrôlé, puis les
-outils nécessaires pour le maintenir sans régression.
+Je recherche un poste en support applicatif et fonctionnel / logiciels métier.
+J’ai conçu les règles, les données et les parcours de Mythoskolis, piloté sa
+réalisation avec des agents IA et vérifié les comportements par des essais
+fonctionnels et visuels.
+
+[Essayer la démo](https://demo-yaml.mythoskolis.com) · [Voir le CV](https://cv.mythoskolis.com) · [Voir le site](https://mythoskolis.com)
 
 Pour un entretien technique, poursuivre avec [README_DATA.md](README_DATA.md)
 et l’[audit comparatif](docs/audit-comparatif.md).

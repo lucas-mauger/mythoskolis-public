@@ -1,7 +1,13 @@
 # Réglages GitHub recommandés
 
-État contrôlé via l’API GitHub le 7 septembre 2026. Les réglages de présentation
-distants n’ont pas été modifiés : le client authentifié GitHub (`gh`) n’est pas
+État historique contrôlé via l’API GitHub le 7 septembre 2026. Le 24 septembre,
+`public_v2` reste la branche par défaut distante (`1895eea`) ; `test` est à
+`22dd43a`. La branche locale préparée pour publier la vitrine est `vitrine`.
+Après son push et la vérification de sa CI, la définir comme branche par défaut
+dans les réglages GitHub : le lien ordinaire du dépôt affichera alors la refonte.
+Aucun push ni changement de réglage n’a été effectué dans cette passe.
+
+Les réglages de présentation distants n’ont pas été modifiés : le client authentifié GitHub (`gh`) n’est pas
 installé dans l’environnement d’audit. L’historique de `public_v2`, en revanche,
 a été assaini après autorisation explicite du propriétaire.
 
@@ -13,18 +19,26 @@ a été assaini après autorisation explicite du propriétaire.
   `data-pipeline`, `data-quality`, `genealogy`, `greek-mythology`, `json`,
   `knowledge-graph`, `python`, `static-site`, `tailwindcss`, `typescript`,
   `yaml`
-- **Branche par défaut** : conserver `public_v2` (déjà configurée correctement).
+- **Branche par défaut au 7 septembre** : `public_v2`. La décision de septembre 24 prépare `vitrine` comme nouvelle branche par défaut.
 
 La description distante actuelle est `Dépôt public du site mythoskolis.com ;
 sans module HoloGraph propriétaire`, la homepage est vide et la licence GitHub
 est `null`. Les topics actuels couvrent surtout le site et la mythologie, mais
 pas Python, la qualité ou le pipeline data.
 
-Le workflow versionné écoute désormais `main` et `public_v2`. Les sept runs
+Au 7 septembre, le workflow versionné écoutait `main` et `public_v2`.
+Le workflow préparé le 24 septembre cible les poussées `vitrine`, `test` et
+`feature/**`, et les PR vers `vitrine`. Les sept runs
 distants visibles sont d’anciens échecs déclenchés sur `main` les 6 et 7 janvier
 2026 ; `public_v2` ne déclenchait jusque-là aucun run.
 
 ## Taille et assainissement de l’historique
+
+Les paragraphes ci-dessous retracent la procédure envisagée le 7 septembre.
+**Ne pas exécuter le push forcé ni la suppression de branche qui y sont décrits**
+dans la présente bascule : `vitrine` garde sa lignée assainie, l’ancien
+`public_v2` reste archivé et aucun historique distant n’est réécrit. Son ancien
+contenu peut toujours être consulté tant que la branche historique existe.
 
 Avant la refonte, la branche était minuscule : 24 fichiers suivis, environ
 0,077 MiB. Le pack Git local faisait pourtant 197,76 MiB, cohérent avec les

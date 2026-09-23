@@ -2,9 +2,9 @@ name: Public reference checks
 
 on:
   push:
-    branches: [main, public_v2]
+    branches: [vitrine, test, "feature/**"]
   pull_request:
-    branches: [main, public_v2]
+    branches: [vitrine]
 
 jobs:
   test:

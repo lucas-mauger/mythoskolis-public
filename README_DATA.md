@@ -84,8 +84,8 @@ l’exemple : cardinalités, provenance obligatoire, couverture après projectio
 et invariants d’alias compris.
 
 Les 29 tests publics ciblent les cas qui expliquent le mieux le modèle et les
-écritures locales du démonstrateur. Les 93
-tests de production couvrent en plus la projection JavaScript, la recherche,
+écritures locales du démonstrateur. Les 137 tests de production exécutés
+le 24 septembre 2026 (12 fichiers Vitest) couvrent en plus la projection JavaScript, la recherche,
 la résolution d’homonymes, les groupes narratifs et les interactions de
 l’ego-graph.
 

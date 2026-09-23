@@ -15,7 +15,7 @@ L’ancienne vitrine data était cohérente avec une étape antérieure du proje
 mais son contrat, ses chiffres et son script de factorisation étaient devenus
 obsolètes. Elle comptait 10 tests et répétait la même proposition de valeur
 dans quatre README. La refonte aligne le contrat public sur les schémas top-level
-actuels, porte les tests à 24 et présente le Python comme une référence, jamais
+actuels, porte les tests à 29 et présente le Python comme une référence, jamais
 comme le pipeline de production.
 
 ## Architecture observée dans le dépôt privé
@@ -25,7 +25,7 @@ comme le pipeline de production.
 | Application | Astro 5, Tailwind CSS 4, TypeScript/JavaScript, contenu Markdown/YAML | intégration produit et livraison statique |
 | Source canonique | `data/genealogie.yaml`, schémas top-level factorisés | modélisation, normalisation, maintenabilité |
 | Projection | `genealogie-transforms.mjs` puis générateur JSON sur `predev` / `prebuild` | transformation et read models |
-| Qualité | gardes de l’Inspector, schémas Astro, 93 tests Vitest, build CI | prévention des régressions |
+| Qualité | gardes de l’Inspector, schémas Astro, 137 tests Vitest exécutés le 24/09/2026, workflow de build | prévention des régressions |
 | Provenance | citations auteur/œuvre/passage, registre bibliographique, textes sourcés | lineage documentaire |
 | Maintenance | YAML Inspector, MD Inspector, gestionnaires de médias et contributions | outillage interne ciblé |
 | Consommation | fiches, recherche localisée, ego-graphs et HoloGraph | donnée utilisée par un vrai produit |
@@ -82,6 +82,12 @@ modèle au modèle factorisé.
 
 ## Métriques vérifiées
 
+Actualisation du 24 septembre 2026 : source et arêtes recomptées sur `bf4821d`,
+137 tests Vitest exécutés avec succès dans 12 fichiers. Les 93 tests cités dans
+le récit initial correspondent à l’audit du 7 septembre. Les relations par nœud,
+attachements sur arêtes et gardes ci-dessous restent des relevés du 7 septembre.
+Les 29 tests Python publics passent ; l’artefact fictif régénéré est identique.
+
 | Mesure | Valeur | Calcul reproductible dans le privé |
 | --- | ---: | --- |
 | Entités | 324 | longueur de `entities` dans `data/genealogie.yaml` |
@@ -93,17 +99,32 @@ modèle au modèle factorisé.
 | Arêtes entité↔entité | 4 086 | longueur de `relations` dans le JSON généré |
 | Arêtes étendues | 4 421 | longueur de `extended_relations` |
 | Attachements de citation sur arêtes étendues | 4 554 | somme des `source_texts` |
-| Tests | 93 | appels `it(` / `test(` dans les cinq fichiers de test |
+| Tests exécutés au 24/09/2026 | 137 | `npm test` : 12 fichiers Vitest, tous réussis |
 | Gardes Inspector | 21 | sites `throw new Error` du chemin de validation avant écriture |
 
 Commandes de contrôle utilisées depuis la racine privée :
 
 ```bash
+# Depuis le dépôt privé : source canonique (comptages agrégés uniquement)
+node --input-type=module <<'JS'
+import fs from 'node:fs';
+import yaml from 'js-yaml';
+const d = yaml.load(fs.readFileSync('data/genealogie.yaml', 'utf8'));
+const facts = [...d.nuclear_families, ...d.consorts, ...d.siblings];
+const sources = facts.flatMap(f => f.sources || []);
+console.log({ entities: d.entities.length, groups: d.narrative_groups.length,
+  families: d.nuclear_families.length, consorts: d.consorts.length,
+  siblings: d.siblings.length, declarations: facts.length,
+  attachedCitations: sources.length,
+  uniqueCitations: new Set(sources.map(s => JSON.stringify([s.author, s.work, s.passage]))).size });
+JS
+
+npm run generate:genealogie:new
 # Sortie générée, après exécution du hook predev/prebuild
 node -e 'const d=require("./public/data/genealogie.json"); console.log(d.entities.length,d.narrative_groups.length,d.relations.length,d.extended_relations.length)'
 
-# Nombre de cas de test
-rg -n '\b(it|test)\(' --glob '*test*' --glob '!node_modules' | wc -l
+# Nombre de cas réellement exécutés
+npm test
 
 # Gardes du validateur de l’Inspector (helpers + validateFactorizedDocument)
 sed -n '314,438p' tools/yaml-server-factorized.mjs | rg -c 'throw new Error'
@@ -149,7 +170,7 @@ Le détail des déclarations et citations a été calculé par lecture YAML avec
 
 - La CI de production devrait exécuter `npm test` explicitement avant le build.
 - Les 21 gardes sont un compte statique de branches d’échec, pas une mesure de
-  couverture ; les 93 tests sont la meilleure preuve comportementale.
+  couverture ; les 137 tests exécutés au 24/09/2026 apportent une preuve comportementale ciblée.
 - L’Inspector et la projection refusent certaines incertitudes portant sur des
   groupes : cette limite doit rester visible tant qu’elle n’est pas modélisée.
 - Le journal interne est riche mais le README privé et le changelog racine sont

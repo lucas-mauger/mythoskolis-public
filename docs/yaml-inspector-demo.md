@@ -1,5 +1,7 @@
 # Démonstration du YAML Inspector — corpus fictif
 
+> Archive : scénario de capture conçu avant la démo live, conservé comme document de tournage ; aucune vidéo publiée n’est annoncée. Pour essayer l’outil : [démo interactive](https://demo-yaml.mythoskolis.com).
+
 Ce document concerne la **capture de l’Inspector privé**. Une
 [version autonome et exécutable depuis le seul dépôt public](../README_INSPECTOR.md)
 est disponible séparément ; elle expose les mêmes notions publiables avec une

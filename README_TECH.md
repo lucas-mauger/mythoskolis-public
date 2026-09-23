@@ -65,7 +65,8 @@ refuse par défaut de générer si la validation échoue.
 
 ## CI
 
-Le workflow GitHub Actions s’exécute sur `main` et `public_v2`. Il installe la
+Le workflow préparé vérifie les poussées sur `vitrine`, `test` et
+`feature/**`, ainsi que les PR vers `vitrine`. Il installe la
 dépendance, lance les 29 tests, valide l’exemple, imprime ses métriques, génère
 un artefact temporaire et le compare au JSON versionné.
 
