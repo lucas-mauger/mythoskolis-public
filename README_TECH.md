@@ -8,10 +8,12 @@
 ├── README_DATA.md                    # modèle, sémantique, qualité
 ├── README_TECH.md                    # architecture, commandes, CI
 ├── examples/data/                    # YAML synthétique
+├── examples/source-texts/            # deux récits fictifs citables par offsets
+├── inspector/                        # interface locale limitée au jeu fictif
 ├── artifacts/                        # read model JSON généré
 ├── src/mythoskolis_pipeline/         # référence Python, hors production
-├── scripts/                          # validation, génération, métriques
-├── tests/                            # 24 tests unitaires
+├── scripts/                          # validation, génération, métriques, serveur local
+├── tests/                            # 29 tests unitaires
 └── docs/                             # contrat, audit, périmètre, storyboard
 ```
 
@@ -26,6 +28,16 @@ python3 scripts/validate_graph.py
 python3 scripts/audit_metrics.py
 python3 scripts/generate_graph.py
 ```
+
+Pour exécuter l’Inspector autonome depuis ce seul dépôt :
+
+```bash
+python3 scripts/run_inspector.py
+```
+
+Ouvrir `http://127.0.0.1:4578`. La copie éditable est créée sous `.local-demo/`
+(ignoré par Git), avec historique et JSON projeté. Voir
+[README_INSPECTOR.md](README_INSPECTOR.md).
 
 Pour vérifier que l’artefact versionné est reproductible :
 
@@ -48,11 +60,13 @@ refuse par défaut de générer si la validation échoue.
   lecture YAML et à l’écriture JSON.
 - [`audit_metrics.py`](scripts/audit_metrics.py) rend les chiffres de l’exemple
   reproductibles sans analyser le code source.
+- [`run_inspector.py`](scripts/run_inspector.py) expose uniquement l’interface
+  locale et les deux récits fictifs ; l’éditeur est sous `inspector/`.
 
 ## CI
 
 Le workflow GitHub Actions s’exécute sur `main` et `public_v2`. Il installe la
-dépendance, lance les 24 tests, valide l’exemple, imprime ses métriques, génère
+dépendance, lance les 29 tests, valide l’exemple, imprime ses métriques, génère
 un artefact temporaire et le compare au JSON versionné.
 
 Le badge ne sera ajouté qu’après un run distant réussi. Les anciennes Actions
@@ -64,7 +78,8 @@ pas été poussé.
 La production utilise Astro 5, Tailwind CSS 4, TypeScript/JavaScript, js-yaml
 et Vitest. La génération est branchée sur `predev` et `prebuild` et produit des
 JSON statiques consommés par l’application. Le dépôt public ne contient pas ce
-code : son rôle est de rendre le contrat et les transformations examinables
-sans publier le site, le corpus ou le HoloGraph.
+code : son rôle est de rendre le contrat et les transformations examinables,
+avec un Inspector autonome ciblé, sans publier le site, le corpus ou le
+HoloGraph.
 
 Voir la [matrice entre affirmations et preuves](docs/audit-comparatif.md#matrice-affirmation--preuve).

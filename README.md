@@ -1,4 +1,4 @@
-# Mythoskolis — des sources contradictoires à un graphe traçable
+# Mythoskolis - des sources contradictoires à un graphe traçable
 
 Mythoskolis transforme des sources mythologiques multiples, parfois
 contradictoires ou incertaines, en un graphe de connaissances structuré,
@@ -11,6 +11,7 @@ la recherche, les fiches et la navigation dans le HoloGraph.
 [Site](https://mythoskolis.com) ·
 [HoloGraph](https://mythoskolis.com/fr/holograph/zeus/) ·
 [Scénario du YAML Inspector](docs/yaml-inspector-demo.md) ·
+[Inspector public interactif](README_INSPECTOR.md) ·
 [LinkedIn](https://www.linkedin.com/in/lucas-mauger/) ·
 [Preuves data](README_DATA.md) ·
 [Audit et matrice de preuves](docs/audit-comparatif.md)
@@ -76,6 +77,12 @@ une [implémentation de référence](src/mythoskolis_pipeline/transform.py),
 compacte et testable, qui reproduit la sémantique publique du modèle sur un
 [jeu entièrement synthétique](examples/data/demo-genealogy.yaml).
 
+Une [version publique autonome de l’Inspector](README_INSPECTOR.md) utilise
+ce même pipeline de référence sur une copie locale du jeu fictif. Elle permet
+de créer ou d’éditer des familles, unions et fratries, de citer les deux récits
+fictifs par offsets, puis de vérifier et projeter le YAML. Ce démonstrateur
+n’inclut ni l’Inspector de production ni le corpus du site.
+
 ## Mon rôle et les décisions structurantes
 
 Mythoskolis est mon projet personnel : j’ai conçu le modèle de données, les
@@ -108,9 +115,19 @@ python3 scripts/audit_metrics.py
 python3 -m unittest discover -s tests -v
 ```
 
+Pour manipuler le corpus fictif dans le navigateur après un simple clonage :
+
+```bash
+python3 scripts/run_inspector.py
+```
+
+Ouvrir `http://127.0.0.1:4578`. L’outil ne se lie qu’à l’interface locale de
+l’ordinateur et modifie `.local-demo/demo-genealogy.yaml`, jamais l’exemple
+versionné. Voir le [guide de lancement](README_INSPECTOR.md).
+
 Ces commandes valident 16 règles publiques, génèrent
 [`artifacts/demo-genealogy.graph.json`](artifacts/demo-genealogy.graph.json) et
-exécutent 24 tests sur les groupes, l’incertitude, les contradictions, les
+exécutent 29 tests sur les groupes, l’incertitude, les contradictions, les
 alias, la provenance et l’intégrité référentielle.
 
 Pour approfondir :
@@ -125,9 +142,10 @@ Pour approfondir :
 ## Périmètre de publication
 
 Sont publiés : un contrat documenté, une réimplémentation Python de référence,
-un exemple fictif, son artefact JSON, des tests et des résultats d’audit
-agrégés. Restent privés : le corpus complet, le front Astro, les médias, le
-code de rendu du HoloGraph et les outils internes.
+un exemple fictif, deux textes sources originaux, une interface d’édition
+locale limitée à ce corpus, son artefact JSON, des tests et des résultats
+d’audit agrégés. Restent privés : le corpus complet, le front Astro, les médias,
+le code de rendu du HoloGraph et l’Inspector interne de production.
 
 Cette absence est une limite de publication, pas une affirmation d’open source.
 Le dépôt est distribué sans licence d’utilisation ; voir [LICENSE](LICENSE).
@@ -138,5 +156,6 @@ Mythoskolis turns conflicting and uncertain mythological sources into a
 traceable knowledge graph used by a live web application. The private
 production system keeps a human-editable factorized YAML source, validates it,
 and projects it into application read models. This public repository contains
-only a synthetic dataset, a tested Python reference implementation and an
-evidence-based architecture review.
+synthetic data, two fictional source texts, a runnable local Inspector
+demonstration, a tested Python reference implementation and an evidence-based
+architecture review.

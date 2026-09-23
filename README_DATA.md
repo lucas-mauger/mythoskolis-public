@@ -83,7 +83,8 @@ La référence publique ajoute une liste nommée de
 l’exemple : cardinalités, provenance obligatoire, couverture après projection
 et invariants d’alias compris.
 
-Les 24 tests publics ciblent les cas qui expliquent le mieux le modèle. Les 93
+Les 29 tests publics ciblent les cas qui expliquent le mieux le modèle et les
+écritures locales du démonstrateur. Les 93
 tests de production couvrent en plus la projection JavaScript, la recherche,
 la résolution d’homonymes, les groupes narratifs et les interactions de
 l’ego-graph.

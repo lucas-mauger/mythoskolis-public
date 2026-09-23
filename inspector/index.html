@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YAML Inspector · Démonstration fictive</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <strong>YAML Inspector</strong
+          ><small>Démonstration publique · corpus fictif</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="check-btn" class="button ghost">Check YAML</button>
+        <button id="undo-btn" class="button ghost" disabled>↶ Annuler</button>
+        <button id="redo-btn" class="button ghost" disabled>↷ Rétablir</button>
+        <button id="reset-btn" class="button ghost">Revenir au départ</button>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="intro panel">
+        <div>
+          <span class="eyebrow">Écriture contrôlée · projection immédiate</span>
+          <h1>Une source, plusieurs traditions</h1>
+          <p>
+            Modifiez uniquement une copie locale du YAML fictif. Les références
+            sont vérifiées avant écriture ; la vue par nœud est recalculée
+            automatiquement.
+          </p>
+        </div>
+        <div class="file-pill">
+          <span>Copie YAML éditable</span
+          ><code id="file-path">Chargement…</code>
+        </div>
+      </section>
+      <section class="toolbar panel">
+        <div class="search-group">
+          <label for="node-search"
+            >Rechercher une entité ou un groupe narratif</label
+          ><input
+            id="node-search"
+            type="search"
+            placeholder="Aube, Terre, Fronts orageux…"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results"></div>
+        </div>
+        <div class="create-actions">
+          <button id="add-family-btn" class="button primary">
+            + Famille nucléaire</button
+          ><button id="add-consort-btn" class="button ghost">+ Consorts</button
+          ><button id="add-sibling-btn" class="button ghost">+ Fratrie</button>
+        </div>
+      </section>
+      <section class="panel projection">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Read model</span>
+            <h2>Vue projetée par nœud</h2>
+            <p>
+              Parents, fratrie, consorts et enfants depuis le point de vue du
+              nœud sélectionné.
+            </p>
+          </div>
+          <span id="node-kind" class="kind-pill"></span>
+        </div>
+        <div id="node-view" class="node-view"></div>
+      </section>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <dialog id="editor-dialog" class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Édition structurée</span>
+          <h2 id="modal-title"></h2>
+          <p id="modal-subtitle"></p>
+        </div>
+        <button id="modal-close" class="icon-button" aria-label="Fermer">
+          ×
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="button ghost">Annuler</button
+        ><button id="modal-save" class="button primary">Enregistrer</button>
+      </div>
+    </dialog>
+    <dialog id="check-dialog" class="modal check-modal">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Intégrité du jeu fictif</span>
+          <h2>Check YAML</h2>
+        </div>
+        <button id="check-close" class="icon-button" aria-label="Fermer">
+          ×
+        </button>
+      </div>
+      <div id="check-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="check-done" class="button primary">Fermer</button>
+      </div>
+    </dialog>
+  </body>
+</html>

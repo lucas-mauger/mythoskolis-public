@@ -125,10 +125,10 @@ Le détail des déclarations et citations a été calculé par lecture YAML avec
 | Les groupes sont des nœuds | `normalizeNarrativeGroup`, `extended_relations`, composants HoloGraph | `test_group_is_a_first_class_extended_node` |
 | Les citations suivent les arêtes | `cleanSources`, `dedupeSources`, génération de `source_texts` | exemple D-001…D-004 et artefact JSON |
 | Les IDs, slugs et alias sont contrôlés | `validateFactorizedDocument` dans le serveur de l’Inspector | [16 règles publiques](../src/mythoskolis_pipeline/validation.py) |
-| L’édition limite les erreurs manuelles | Inspector : check, vue projetée, historique, registre de sources | [storyboard fidèle](yaml-inspector-demo.md) |
+| L’édition limite les erreurs manuelles | Inspector : check, vue projetée, historique, registre de sources | [capture prévue](yaml-inspector-demo.md) ; [démonstrateur autonome](../README_INSPECTOR.md) |
 | La recherche gère localisation et homonymes | `holograph-search.test.ts`, `editorial-search.test.ts`, `genealogie-shared.test.ts` | description vérifiable, sans copier le code |
 | Les groupes relient graphe et éditorial | `scripts/audit-narrative-groups.mjs`, commit `a6dd81a` | métrique et décision documentées |
-| Les exemples sont exécutables | sans objet : production JS privée | 24 tests, CLI, CI et comparaison d’artefact |
+| Les exemples sont exécutables | production JS privée | 29 tests, CLI, CI, comparaison d’artefact et Inspector public local |
 
 ## Écarts corrigés dans la vitrine
 

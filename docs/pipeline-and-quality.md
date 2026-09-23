@@ -50,7 +50,7 @@ schémas Astro, mais l’ajout de `npm test` au workflow privé reste recommand�
 
 ## Référence publique
 
-La vitrine applique 16 règles nommées. Son workflow exécute 24 tests, valide le
+La vitrine applique 16 règles nommées. Son workflow exécute 29 tests, valide le
 YAML, régénère le JSON dans `/tmp` et vérifie que l’artefact versionné est
 identique. Les métriques sont imprimées par `scripts/audit_metrics.py`.
 
